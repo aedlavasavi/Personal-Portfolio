@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aedla Vasavi | Professional Portfolio</title>
+  <meta name="description" content="Aedla Vasavi - Full-Stack Developer Portfolio. Showcasing projects, skills, and certifications.">
+  <meta name="author" content="Aedla Vasavi">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-secondary: #f1f5f9;
+      --primary: #4f46e5; --primary-dark: #4338ca; --primary-light: #818cf8;
+      --text-dark: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+      --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05); --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05); --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.05);
+      --gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      --gradient-hover: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+    }
+    body.dark { --bg: #0f172a; --surface: #1e293b; --surface-secondary: #334155; --text-dark: #f1f5f9; --text-muted: #cbd5e1; --border: #334155; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text-dark); scroll-behavior: smooth; transition: background 0.3s, color 0.3s; line-height: 1.5; }
+    .navbar { position: sticky; top: 0; background: rgba(255,255,255,0.95); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); z-index: 100; display: flex; justify-content: center; align-items: center; gap: 2rem; padding: 0.875rem 2rem; flex-wrap: wrap; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
+    body.dark .navbar { background: rgba(30,41,59,0.95); }
+    .navbar a { text-decoration: none; font-weight: 600; color: var(--text-muted); cursor: pointer; font-size: 0.95rem; transition: color 0.2s; }
+    .navbar a:hover, .navbar a.active { color: var(--primary); }
+    .nav-buttons { display: flex; gap: 0.75rem; align-items: center; }
+    .theme-toggle, .admin-toggle { background: var(--surface); border: 1px solid var(--border); border-radius: 50%; width: 38px; height: 38px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; color: var(--text-muted); }
+    .theme-toggle:hover, .admin-toggle:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .container { max-width: 1280px; margin: 0 auto; padding: 2rem 1.5rem; }
+    section { margin-bottom: 5rem; scroll-margin-top: 85px; }
+    h2 { font-size: 2rem; font-weight: 700; margin-bottom: 2rem; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
+    .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; background: var(--surface); border-radius: 2rem; padding: 2.5rem; box-shadow: var(--shadow-xl); border: 1px solid var(--border); }
+    .hero-content h1 { font-size: 3rem; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 0.5rem; }
+    .hero-bio { max-width: 600px; margin: 1rem 0; color: var(--text-muted); line-height: 1.6; }
+    .profile-pic-container { position: relative; text-align: center; }
+    .profile-img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); box-shadow: var(--shadow-lg); background: var(--surface); }
+    .label-group { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1.25rem 0; }
+    .label { background: rgba(79,70,229,0.1); padding: 0.35rem 1rem; border-radius: 40px; font-size: 0.8rem; font-weight: 600; color: var(--primary); display: inline-flex; align-items: center; gap: 6px; }
+    .btn { background: var(--gradient); color: white; border: none; padding: 0.7rem 1.8rem; border-radius: 40px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; font-size: 0.9rem; }
+    .btn:hover { transform: translateY(-2px); background: var(--gradient-hover); box-shadow: 0 8px 20px rgba(79,70,229,0.3); }
+    .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: white; }
+    .btn-outline-spacing { margin-left: 10px; }
+    .skills-container { display: flex; flex-direction: column; gap: 1.25rem; }
+    .skill-bar-item { background: var(--surface); padding: 1.25rem; border-radius: 1rem; border: 1px solid var(--border); cursor: pointer; transition: all 0.2s; }
+    .skill-bar-item:hover { transform: translateX(5px); border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .skill-info { display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-weight: 600; }
+    .skill-bar-bg { background: var(--border); border-radius: 20px; height: 10px; overflow: hidden; }
+    .skill-bar-fill { width: 0%; height: 100%; background: var(--gradient); border-radius: 20px; transition: width 1s cubic-bezier(0.4,0,0.2,1); }
+    .filter-buttons { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .filter-btn { background: transparent; border: 1px solid var(--border); padding: 0.5rem 1.25rem; border-radius: 40px; cursor: pointer; transition: all 0.2s; font-weight: 500; color: var(--text-muted); }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .projects-grid, .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.75rem; }
+    .project-card, .cert-card { background: var(--surface); border-radius: 1.25rem; overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border); transition: all 0.25s; }
+    .project-card:hover, .cert-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); border-color: var(--primary-light); }
+    .project-img { height: 200px; background-size: cover; background-position: center; background-repeat: no-repeat; display: flex; align-items: center; justify-content: center; background: var(--gradient); }
+    .project-info, .cert-info { padding: 1.25rem; }
+    .project-info h3, .cert-info h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .tech-tag { background: var(--surface-secondary); font-size: 0.7rem; padding: 4px 10px; border-radius: 20px; display: inline-block; margin: 4px 4px 0 0; color: var(--text-muted); }
+    .project-detail-btn, .cert-view { margin-top: 12px; background: var(--surface-secondary); border: 1px solid var(--border); padding: 6px 16px; border-radius: 30px; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; color: var(--text-dark); }
+    .project-detail-btn:hover, .cert-view:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .contact-form { background: var(--surface); padding: 2rem; border-radius: 1.5rem; box-shadow: var(--shadow-xl); border: 1px solid var(--border); }
+    .form-group { margin-bottom: 1.25rem; }
+    input, textarea { width: 100%; padding: 0.9rem 1rem; border-radius: 1rem; border: 1px solid var(--border); background: var(--bg); color: var(--text-dark); font-family: inherit; font-size: 0.95rem; transition: all 0.2s; }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); margin-top: 2rem; color: var(--text-muted); }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); justify-content: center; align-items: center; z-index: 1000; }
+    .modal-content { background: var(--surface); max-width: 750px; width: 90%; max-height: 85vh; overflow-y: auto; border-radius: 1.5rem; padding: 2rem; position: relative; animation: fadeInUp 0.25s ease; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .close-modal { position: absolute; right: 1.25rem; top: 1rem; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); transition: color 0.2s; }
+    .close-modal:hover { color: var(--danger); }
+    .admin-section { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .admin-section h4 { margin-bottom: 1rem; color: var(--primary); font-size: 1.1rem; }
+    .admin-btn-group { margin-bottom: 1rem; font-size: 0.85rem; padding: 0.5rem 1.2rem; }
+    .skill-list-item, .project-list-item, .cert-list-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px; }
+    .item-actions { display: flex; gap: 8px; }
+    .edit-btn, .delete-btn { background: var(--primary); color: white; border: none; padding: 4px 12px; border-radius: 20px; cursor: pointer; font-size: 0.7rem; }
+    .delete-btn { background: var(--danger); }
+    .edit-btn:hover, .delete-btn:hover { opacity: 0.8; }
+    .message-item { background: var(--surface-secondary); padding: 1rem; border-radius: 1rem; margin-bottom: 1rem; border-left: 3px solid var(--primary); }
+    .reply-btn { background: var(--primary); color: white; border: none; padding: 5px 12px; border-radius: 20px; cursor: pointer; margin-top: 8px; font-size: 0.75rem; }
+    .toast-popup { position: fixed; bottom: 30px; left: 30px; background: #0f172a; color: white; padding: 12px 24px; border-radius: 50px; display: none; align-items: center; gap: 10px; z-index: 1100; font-weight: 500; box-shadow: var(--shadow-xl); }
+    .chatbot-btn { position: fixed; bottom: 25px; right: 25px; background: var(--gradient); width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow-xl); z-index: 200; color: white; font-size: 1.6rem; transition: transform 0.2s; }
+    .chatbot-btn:hover { transform: scale(1.05); }
+    .chat-window { position: fixed; bottom: 95px; right: 25px; width: 350px; height: 450px; background: var(--surface); border-radius: 1.25rem; box-shadow: var(--shadow-xl); display: none; flex-direction: column; z-index: 200; border: 1px solid var(--border); overflow: hidden; }
+    .chat-header { background: var(--gradient); color: white; padding: 1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; }
+    .message { max-width: 80%; padding: 0.6rem 1rem; border-radius: 1rem; font-size: 0.85rem; line-height: 1.4; }
+    .user-msg { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 0.25rem; }
+    .bot-msg { background: var(--surface-secondary); color: var(--text-dark); align-self: flex-start; border-bottom-left-radius: 0.25rem; }
+    .chat-input-area { display: flex; padding: 0.8rem; gap: 0.5rem; border-top: 1px solid var(--border); }
+    .chat-input-area input { flex: 1; border-radius: 2rem; }
+    .image-preview { max-width: 100px; margin-top: 10px; border-radius: 8px; }
+    .close-chat-btn { cursor: pointer; }
+    .section-hint { font-size: 0.8rem; }
+    .skill-category-info { font-size: 0.75rem; margin-top: 6px; color: var(--text-muted); }
+    .modal-image { max-width: 100%; border-radius: 1rem; margin: 1rem 0; }
+    .admin-password-hint { font-size: 0.7rem; }
+    .message-date { font-size: 0.75rem; }
+    .color-success { color: var(--success); }
+    .color-danger { color: var(--danger); }
+    .color-muted { color: var(--text-muted); }
+    .modal-title-danger { color: var(--danger); }
+    .margin-bottom-10 { margin-bottom: 10px; }
+    .margin-top-10 { margin-top: 10px; }
+    .margin-top-5 { margin-top: 5px; }
+    .margin-top-8 { margin-top: 8px; }
+    .margin-top-6 { margin-top: 6px; }
+    .margin-top-1rem { margin-top: 1rem; }
+    .margin-bottom-1rem { margin-bottom: 1rem; }
+    .padding-2rem { padding: 2rem; }
+    .padding-1-5rem { padding: 1.5rem; }
+    .border-radius-8 { border-radius: 8px; }
+    .max-width-100 { max-width: 100%; }
+    .max-width-100px { max-width: 100px; }
+    .max-width-600 { max-width: 600px; }
+    .text-center { text-align: center; }
+    .flex-center { display: flex; align-items: center; justify-content: center; }
+    .gap-10 { gap: 10px; }
+    .font-italic { font-style: italic; }
+    @media (max-width: 768px) {
+      .container { padding: 1rem; }
+      .hero { flex-direction: column; text-align: center; padding: 1.5rem; }
+      .hero-content h1 { font-size: 2rem; }
+      .profile-img { width: 130px; height: 130px; }
+      .chat-window { width: 300px; right: 10px; }
+      .projects-grid, .certs-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <a href="#home" class="nav-link active">Home</a>
+  <a href="#skills" class="nav-link">Skills</a>
+  <a href="#projects" class="nav-link">Projects</a>
+  <a href="#certificates" class="nav-link">Certificates</a>
+  <a href="#contact" class="nav-link">Contact</a>
+  <div class="nav-buttons">
+    <button class="theme-toggle" id="themeToggle" title="Toggle dark mode"><i class="fas fa-moon"></i></button>
+    <button class="admin-toggle" id="adminBtn" title="Admin login"><i class="fas fa-lock"></i></button>
+  </div>
+</div>
+
+<div class="container">
+  <section id="home">
+    <div class="hero">
+      <div class="hero-content">
+        <h1 id="ownerName">Aedla Vasavi</h1>
+        <div class="label-group">
+          <span class="label"><i class="fas fa-graduation-cap"></i> B.Tech CSE '27</span>
+          <span class="label"><i class="fas fa-code"></i> Java | MERN</span>
+          <span class="label"><i class="fas fa-rocket"></i> Aspiring SDE</span>
+        </div>
+        <p id="ownerBio" class="hero-bio">Hello! I'm Aedla Vasavi, a dedicated Computer Science Engineering student who believes in hard work, consistency, and maintaining a positive attitude. I love learning new things and taking on challenges that help me grow.</p>
+        <button type="button" class="btn" id="bioModalBtn"><i class="fas fa-user-astronaut"></i> Personal Bio</button>
+        <a href="#contact" class="btn btn-outline btn-outline-spacing" id="hireMeBtn"><i class="fas fa-paper-plane"></i> Hire Me</a>
+      </div>
+      <div class="profile-pic-container">
+        <img id="profileImage" class="profile-img" src="https://ui-avatars.com/api/?background=4f46e5&color=fff&name=Vasavi&size=180" alt="Profile">
+      </div>
+    </div>
+  </section>
+
+  <section id="skills"><h2><i class="fas fa-chart-line"></i> Technical Arsenal</h2><div class="skills-container" id="skillsContainer"></div></section>
+  <section id="projects"><h2><i class="fas fa-folder-open"></i> Project <span class="section-hint"></span></h2><div class="filter-buttons" id="projectFilters"></div><div class="projects-grid" id="projectsGrid"></div></section>
+  <section id="certificates"><h2><i class="fas fa-certificate"></i> Certifications <span class="section-hint"></span></h2><div class="certs-grid" id="certsGrid"></div></section>
+  <section id="contact"><h2><i class="fas fa-envelope"></i> Let's Connect</h2>
+    <div class="contact-form"><form id="contactForm">
+      <div class="form-group"><input type="text" id="visitorName" placeholder="Full Name *" required></div>
+      <div class="form-group"><input type="email" id="visitorEmail" placeholder="Email Address *" required></div>
+      <div class="form-group"><input type="tel" id="visitorMobile" placeholder="Mobile Number (Optional)"></div>
+      <div class="form-group"><textarea rows="4" id="visitorMsg" placeholder="Your message *" required></textarea></div>
+      <button type="submit" class="btn">Send Message <i class="fas fa-arrow-right"></i></button>
+    </form></div>
+  </section>
+  <footer><p>© 2026 Aedla Vasavi — Full-Stack Portfolio | 📧 aedlavasavireddy@gmail.com | 📞 +91 9381547808</p></footer>
+</div>
+
+<div class="chatbot-btn" id="chatbotToggle"><i class="fas fa-robot"></i></div>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">AI Assistant <span id="closeChat" class="close-chat-btn">&times;</span></div>
+  <div class="chat-messages" id="chatMessages"><div class="message bot-msg">👋 Hi! I'm Vasavi's AI assistant. Ask me about skills, projects, or contact info!</div></div>
+  <div class="chat-input-area"><input type="text" id="chatInput" placeholder="Ask me anything..."><button id="sendChatMsg" class="btn">Send</button></div>
+</div>
+
+<div id="globalModal" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><div id="modalBody"></div></div></div>
+<div id="toastMsg" class="toast-popup"><i class="fas fa-check-circle"></i> <span id="toastText"></span></div>
+
+<script>
+  // Admin Password
+  let ADMIN_PASSWORD = localStorage.getItem('admin_password') || 'admin123';
+  function changeAdminPassword() {
+    let newPass = prompt("Enter NEW Admin Password (min 4 characters):", "");
+    if(newPass && newPass.length >= 4) { ADMIN_PASSWORD = newPass; localStorage.setItem('admin_password', ADMIN_PASSWORD); showToast("✅ Password changed!"); }
+    else if(newPass) showToast("Password must be at least 4 characters!", true);
+  }
+
+  // Default Projects with Images (using placeholder images from placeholder pics)
+  const DEFAULT_PROJECTS = [
+    { id: 1, title: "Forest Management System", description: "Java Swing GUI for tree inventory and carbon tracking.", technologies: ["Java", "Swing", "MySQL"], detailedDesc: "Complete desktop application with report generation. Manages 1000+ tree records with search and update capabilities." },
+    { id: 2, title: "Event Management Website", description: "Event registration portal with dynamic filtering and ticket booking.", technologies: ["HTML/CSS", "JavaScript", "LocalStorage"], detailedDesc: "User dashboard, event listing, ticket booking system, and countdown timers." },
+    { id: 3, title: "LearnSphere", description: "Python Flask learning platform with quizzes and authentication.", technologies: ["Python", "Flask", "SQLite"], detailedDesc: "User authentication, quiz scoring, resource sharing, and progress tracking." },
+    { id: 4, title: "TalesTrail", description: "Interactive storytelling website with choice-based narratives.", technologies: ["HTML/CSS", "JavaScript"],  detailedDesc: "Immersive stories, responsive design, local storage for progress saving." }
+  ];
+
+  const DEFAULT_CERTIFICATES = [
+    { id: 1, title: "MERN-Stack Web Dev Bootcamp", issuer: "Udemy", date: "2024", details: "40+ hours hands-on MERN projects with real-world applications." },
+    { id: 2, title: "Java Programming NPTEL", issuer: "NPTEL", date: "2025", details: "Elite + Silver medal. Scored top 10% in national exam." }
+  ];
+
+  // Data initialization
+  let skillsData = JSON.parse(localStorage.getItem('portfolio_skills')) || [
+    { name: "Java (Core & Advanced)", proficiency: 88, category: "Language", level: "Advanced", desc: "OOP, DSA, Multithreading, Collections" },
+    { name: "HTML & CSS", proficiency: 85, category: "Frontend", level: "Advanced", desc: "Responsive Design, Flexbox, Grid, Animations" },
+    { name: "MERN Stack", proficiency: 80, category: "Full-Stack", level: "Intermediate", desc: "MongoDB, Express.js, React.js, Node.js" },
+    { name: "Blockchain", proficiency: 70, category: "Emerging", level: "Beginner", desc: "Smart Contracts, Solidity, Web3 Basics" },
+    { name: "Python", proficiency: 75, category: "Language", level: "Intermediate", desc: "Flask, Automation, Scripting" },
+    { name: "SQL", proficiency: 78, category: "Database", level: "Intermediate", desc: "Complex Queries, Joins, Optimization" }
+  ];
+  let projectsData = JSON.parse(localStorage.getItem('portfolio_projects')) || DEFAULT_PROJECTS;
+  let certificatesData = JSON.parse(localStorage.getItem('portfolio_certificates')) || DEFAULT_CERTIFICATES;
+  let messagesData = JSON.parse(localStorage.getItem('portfolio_messages')) || [];
+
+  function showToast(msg, isErr = false) {
+    let t = document.getElementById('toastMsg');
+    document.getElementById('toastText').innerText = msg;
+    t.style.display = 'flex';
+    t.style.background = isErr ? '#ef4444' : '#0f172a';
+    setTimeout(() => t.style.display = 'none', 3000);
+  }
+  function openModal(content) { document.getElementById('modalBody').innerHTML = content; document.getElementById('globalModal').style.display = 'flex'; }
+  window.closeModalGlobal = () => document.getElementById('globalModal').style.display = 'none';
+
+  let profilePic = localStorage.getItem('profilePic') || "https://ui-avatars.com/api/?background=4f46e5&color=fff&name=Vasavi&size=180";
+  document.getElementById('profileImage').src = profilePic;
+
+  function renderSkills() {
+    const container = document.getElementById('skillsContainer');
+    container.innerHTML = skillsData.map((s, i) => `<div class="skill-bar-item" data-idx="${i}"><div class="skill-info"><span>${s.name}</span><span>${s.proficiency}%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="${s.proficiency}"></div></div><p class="skill-category-info">${s.category} • ${s.level}</p></div>`).join('');
+    setTimeout(() => { document.querySelectorAll('.skill-bar-fill').forEach(bar => { bar.style.width = bar.getAttribute('data-width') + '%'; }); }, 200);
+    document.querySelectorAll('.skill-bar-item').forEach((el, idx) => { el.addEventListener('click', () => { let s = skillsData[idx]; openModal(`<h3>${s.name}</h3><p><strong>Proficiency:</strong> ${s.proficiency}% (${s.level})</p><p>${s.desc}</p><button class="btn" onclick="closeModalGlobal()">Close</button>`); }); });
+  }
+
+  let currentFilter = 'all';
+  function renderProjects() {
+    let filtered = currentFilter === 'all' ? projectsData : projectsData.filter(p => p.technologies && p.technologies.some(t => t.toLowerCase() === currentFilter.toLowerCase()));
+    const grid = document.getElementById('projectsGrid');
+    if(filtered.length === 0) { grid.innerHTML = '<div style="padding:2rem;text-align:center;">No projects found</div>'; return; }
+    grid.innerHTML = filtered.map(p => `<div class="project-card"><div class="project-img" style="background-image: url('${p.imageUrl || ''}');"></div><div class="project-info"><h3>${p.title}</h3><p>${p.description}</p><div>${p.technologies ? p.technologies.map(t => `<span class="tech-tag">${t}</span>`).join('') : ''}</div><button class="project-detail-btn" data-id="${p.id}">🔍 Details</button></div></div>`).join('');
+    document.querySelectorAll('.project-detail-btn').forEach(btn => { btn.addEventListener('click', (e) => { let proj = projectsData.find(p => p.id == btn.getAttribute('data-id')); openModal(`<h2>📌 ${proj.title}</h2>${proj.imageUrl ? `<img src="${proj.imageUrl}" style="max-width:100%; border-radius:1rem; margin:1rem 0;">` : ''}<p><strong>Description:</strong> ${proj.detailedDesc || proj.description}</p><p><strong>Technologies:</strong> ${proj.technologies ? proj.technologies.join(', ') : ''}</p><button class="btn" onclick="closeModalGlobal()">Close</button>`); }); });
+  }
+  function setupFilters() {
+    let techSet = new Set(); projectsData.forEach(p => { if(p.technologies) p.technologies.forEach(t => techSet.add(t)); });
+    let filterDiv = document.getElementById('projectFilters');
+    filterDiv.innerHTML = `<button class="filter-btn active" data-filter="all">All</button>` + Array.from(techSet).map(t => `<button class="filter-btn" data-filter="${t}">${t}</button>`).join('');
+    document.querySelectorAll('.filter-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentFilter = btn.getAttribute('data-filter'); renderProjects(); }); });
+  }
+  function renderCertificates() {
+    const container = document.getElementById('certsGrid');
+    if(certificatesData.length === 0) { container.innerHTML = '<div style="padding:2rem;text-align:center;">No certificates yet</div>'; return; }
+    container.innerHTML = certificatesData.map(c => `<div class="cert-card"><div class="project-img" style="background-image: url('${c.imageUrl || ''}');"></div><div class="cert-info"><h3>${c.title}</h3><p>${c.issuer} | ${c.date}</p><button class="cert-view" data-id="${c.id}">📜 View</button></div></div>`).join('');
+    document.querySelectorAll('.cert-view').forEach(btn => { btn.addEventListener('click', (e) => { let cert = certificatesData.find(c => c.id == btn.getAttribute('data-id')); openModal(`<h3>🏅 ${cert.title}</h3>${cert.imageUrl ? `<img src="${cert.imageUrl}" style="max-width:100%; border-radius:1rem; margin:1rem 0;">` : ''}<p><strong>Issuer:</strong> ${cert.issuer}</p><p><strong>Date:</strong> ${cert.date}</p><p>${cert.details}</p><button class="btn" onclick="closeModalGlobal()">Close</button>`); }); });
+  }
+
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('visitorName').value.trim();
+    const email = document.getElementById('visitorEmail').value.trim();
+    const mobile = document.getElementById('visitorMobile').value.trim();
+    const message = document.getElementById('visitorMsg').value.trim();
+    if(!name || !email || !message) return showToast("All fields required!", true);
+    messagesData.push({ id: Date.now(), name, email, mobile, message, date: new Date().toLocaleString() });
+    localStorage.setItem('portfolio_messages', JSON.stringify(messagesData));
+    showToast("✅ Message sent! I'll reply soon.");
+    document.getElementById('contactForm').reset();
+  });
+
+  // CRUD Functions
+  function addProject(title, desc, technologies, imageUrl, detailedDesc) {
+    let newId = Date.now();
+    projectsData.push({ id: newId, title, description: desc, technologies: technologies.split(',').map(t=>t.trim()), imageUrl, detailedDesc: detailedDesc || desc });
+    localStorage.setItem('portfolio_projects', JSON.stringify(projectsData));
+    renderProjects(); setupFilters();
+  }
+  function updateProject(id, title, desc, technologies, imageUrl, detailedDesc) {
+    let index = projectsData.findIndex(p => p.id == id);
+    if(index !== -1) {
+      projectsData[index] = { ...projectsData[index], title, description: desc, technologies: technologies.split(',').map(t=>t.trim()), imageUrl, detailedDesc: detailedDesc || desc };
+      localStorage.setItem('portfolio_projects', JSON.stringify(projectsData));
+      renderProjects(); setupFilters();
+    }
+  }
+  function deleteProject(id) { projectsData = projectsData.filter(p => p.id != id); localStorage.setItem('portfolio_projects', JSON.stringify(projectsData)); renderProjects(); setupFilters(); }
+  function addCertificate(title, issuer, date, imageUrl, details) { certificatesData.push({ id: Date.now(), title, issuer, date, imageUrl, details }); localStorage.setItem('portfolio_certificates', JSON.stringify(certificatesData)); renderCertificates(); }
+  function updateCertificate(id, title, issuer, date, imageUrl, details) { let index = certificatesData.findIndex(c => c.id == id); if(index !== -1) { certificatesData[index] = { ...certificatesData[index], title, issuer, date, imageUrl, details }; localStorage.setItem('portfolio_certificates', JSON.stringify(certificatesData)); renderCertificates(); } }
+  function deleteCertificate(id) { certificatesData = certificatesData.filter(c => c.id != id); localStorage.setItem('portfolio_certificates', JSON.stringify(certificatesData)); renderCertificates(); }
+
+  function renderAdminPanel() {
+    openModal(`
+      <h2>🔐 Admin Dashboard</h2>
+      <div class="admin-section"><h4>🔑 Change Password</h4><button id="changePasswordBtn" class="btn admin-btn-group">Change Password</button><p class="admin-password-hint">Current: ${ADMIN_PASSWORD}</p></div>
+      <div class="admin-section"><h4>📩 Messages (${messagesData.length})</h4>${messagesData.map(m => `<div class="message-item"><strong>${m.name}</strong> (${m.email}) ${m.mobile ? `📞 ${m.mobile}` : ''}<br><small>${m.date}</small><p>${m.message}</p><button class="reply-btn" data-email="${m.email}" data-name="${m.name}">✉️ Reply</button></div>`).join('') || 'No messages'}</div>
+      <div class="admin-section"><h4>🛠️ Skills</h4><button id="addSkillBtn" class="btn admin-btn-group">+ Add Skill</button>${skillsData.map((s,i) => `<div class="skill-list-item"><span>${s.name} (${s.proficiency}%)</span><div class="item-actions"><button class="edit-skill" data-idx="${i}" style="background-color:var(--primary);">Edit</button><button class="delete-skill" data-idx="${i}" style="background-color:var(--danger);">Delete</button></div></div>`).join('')}</div>
+      <div class="admin-section"><h4>📁 Projects <span class="modal-title-danger">*Image Mandatory*</span></h4><button id="addProjectBtn" class="btn admin-btn-group">+ Add Project</button>${projectsData.map(p => `<div class="project-list-item"><span>${p.title}</span><div class="item-actions"><button class="edit-project" data-id="${p.id}">Edit</button><button class="delete-project" data-id="${p.id}">Delete</button></div></div>`).join('')}</div>
+      <div class="admin-section"><h4>📜 Certificates <span class="modal-title-danger">*Image Mandatory*</span></h4><button id="addCertBtn" class="btn admin-btn-group">+ Add Certificate</button>${certificatesData.map(c => `<div class="cert-list-item"><span>${c.title}</span><div class="item-actions"><button class="edit-cert" data-id="${c.id}">Edit</button><button class="delete-cert" data-id="${c.id}">Delete</button></div></div>`).join('')}</div>
+      <div class="admin-section"><h4>🖼️ Profile Picture</h4><input type="file" id="adminProfileUpload" accept="image/*"><button id="uploadProfileBtn" class="btn admin-btn-group">Upload</button></div>
+      <div class="admin-section"><h4>✏️ Edit Bio & Name</h4><input type="text" id="adminName" class="margin-bottom-10" value="${document.getElementById('ownerName').innerText}"><textarea id="adminBio" class="margin-bottom-10" rows="3">${document.getElementById('ownerBio').innerText}</textarea><button id="saveProfileInfoBtn" class="btn admin-btn-group">Save</button></div>
+      <button class="btn" onclick="closeModalGlobal()">Close</button>
+    `);
+    document.getElementById('changePasswordBtn')?.addEventListener('click', () => changeAdminPassword());
+    document.querySelectorAll('.reply-btn').forEach(btn => { btn.addEventListener('click', () => { let email = btn.getAttribute('data-email'); let name = btn.getAttribute('data-name'); window.location.href = `mailto:${email}?subject=Reply to ${name} from Vasavi Portfolio`; }); });
+    
+    // Skill handlers
+    document.getElementById('addSkillBtn')?.addEventListener('click', () => { let name = prompt("Skill name:"); let prof = parseInt(prompt("Proficiency (0-100):")); if(name && prof) { skillsData.push({ name, proficiency: prof, category: "Custom", level: "Intermediate", desc: "Added via admin" }); localStorage.setItem('portfolio_skills', JSON.stringify(skillsData)); renderSkills(); renderAdminPanel(); showToast("Skill added!"); } });
+    document.querySelectorAll('.edit-skill').forEach(btn => { btn.addEventListener('click', () => { let idx = btn.getAttribute('data-idx'); let s = skillsData[idx]; let newName = prompt("New name:", s.name); let newProf = parseInt(prompt("New proficiency:", s.proficiency)); if(newName && newProf) { skillsData[idx] = { ...s, name: newName, proficiency: newProf }; localStorage.setItem('portfolio_skills', JSON.stringify(skillsData)); renderSkills(); renderAdminPanel(); showToast("Skill updated!"); } }); });
+    document.querySelectorAll('.delete-skill').forEach(btn => { btn.addEventListener('click', () => { skillsData.splice(btn.getAttribute('data-idx'),1); localStorage.setItem('portfolio_skills', JSON.stringify(skillsData)); renderSkills(); renderAdminPanel(); showToast("Deleted"); }); });
+    
+    // Project handlers
+    document.getElementById('addProjectBtn')?.addEventListener('click', () => openProjectModal());
+    document.querySelectorAll('.edit-project').forEach(btn => { btn.addEventListener('click', () => { let id = btn.getAttribute('data-id'); let p = projectsData.find(proj => proj.id == id); openProjectModal(p); }); });
+    document.querySelectorAll('.delete-project').forEach(btn => { btn.addEventListener('click', () => { deleteProject(btn.getAttribute('data-id')); renderAdminPanel(); showToast("Project deleted"); }); });
+    
+    // Certificate handlers
+    document.getElementById('addCertBtn')?.addEventListener('click', () => openCertModal());
+    document.querySelectorAll('.edit-cert').forEach(btn => { btn.addEventListener('click', () => { let id = btn.getAttribute('data-id'); let c = certificatesData.find(cert => cert.id == id); openCertModal(c); }); });
+    document.querySelectorAll('.delete-cert').forEach(btn => { btn.addEventListener('click', () => { deleteCertificate(btn.getAttribute('data-id')); renderAdminPanel(); showToast("Certificate deleted"); }); });
+    
+    document.getElementById('adminProfileUpload')?.addEventListener('change', (e) => { let file = e.target.files[0]; if(file) { let reader = new FileReader(); reader.onload = function(ev) { localStorage.setItem('profilePic', ev.target.result); document.getElementById('profileImage').src = ev.target.result; showToast("Profile updated!"); renderAdminPanel(); }; reader.readAsDataURL(file); } });
+    document.getElementById('saveProfileInfoBtn')?.addEventListener('click', () => { let newName = document.getElementById('adminName').value; let newBio = document.getElementById('adminBio').value; document.getElementById('ownerName').innerText = newName; document.getElementById('ownerBio').innerText = newBio; localStorage.setItem('ownerName', newName); localStorage.setItem('ownerBio', newBio); showToast("Saved!"); });
+  }
+
+  function openProjectModal(project = null) {
+    let isEdit = !!project;
+    openModal(`
+      <h3>${isEdit ? 'Edit Project' : 'Add New Project'} <span class="modal-title-danger">*Image Mandatory*</span></h3>
+      <input type="text" id="projTitle" class="margin-bottom-10" placeholder="Project Title *" value="${project ? project.title : ''}">
+      <input type="text" id="projDesc" class="margin-bottom-10" placeholder="Short Description *" value="${project ? project.description : ''}">
+      <input type="text" id="projTech" class="margin-bottom-10" placeholder="Technologies (comma separated) *" value="${project ? project.technologies.join(', ') : ''}">
+      <textarea id="projDetail" class="margin-bottom-10" placeholder="Detailed Description" rows="3">${project ? project.detailedDesc || project.description : ''}</textarea>
+      <p><strong>📷 Upload Project Image - REQUIRED</strong></p>
+      <input type="file" id="projImage" accept="image/*"><br>
+      <div id="projImagePreview">${project && project.imageUrl ? `<img src="${project.imageUrl}" class="max-width-100px border-radius-8 margin-top-5">` : ''}</div>
+      <button id="saveProjectBtn" class="btn margin-top-10">${isEdit ? 'Update Project' : 'Save Project'}</button>
+    `);
+    let tempImageUrl = project ? project.imageUrl : null;
+    document.getElementById('projImage')?.addEventListener('change', (e) => { let file = e.target.files[0]; if(file) { let reader = new FileReader(); reader.onload = (ev) => { tempImageUrl = ev.target.result; document.getElementById('projImagePreview').innerHTML = `<img src="${tempImageUrl}" class="max-width-100px border-radius-8 margin-top-5"><p class="color-success">✓ Image loaded</p>`; }; reader.readAsDataURL(file); } });
+    document.getElementById('saveProjectBtn')?.addEventListener('click', () => {
+      let title = document.getElementById('projTitle').value.trim();
+      let desc = document.getElementById('projDesc').value.trim();
+      let techs = document.getElementById('projTech').value.trim();
+      let detail = document.getElementById('projDetail').value.trim();
+      if(!title) return showToast("Title required!", true);
+      if(!desc) return showToast("Description required!", true);
+      if(!techs) return showToast("Technologies required!", true);
+      if(!tempImageUrl) return showToast("❌ IMAGE IS MANDATORY for project!", true);
+      if(isEdit) updateProject(project.id, title, desc, techs, tempImageUrl, detail);
+      else addProject(title, desc, techs, tempImageUrl, detail);
+      closeModalGlobal(); showToast(isEdit ? "Project updated!" : "Project added!");
+    });
+  }
+
+  function openCertModal(certificate = null) {
+    let isEdit = !!certificate;
+    openModal(`
+      <h3>${isEdit ? 'Edit Certificate' : 'Add New Certificate'} <span class="modal-title-danger">*Image Mandatory*</span></h3>
+      <input type="text" id="certTitle" class="margin-bottom-10" placeholder="Certificate Title *" value="${certificate ? certificate.title : ''}">
+      <input type="text" id="certIssuer" class="margin-bottom-10" placeholder="Issuer *" value="${certificate ? certificate.issuer : ''}">
+      <input type="text" id="certDate" class="margin-bottom-10" placeholder="Date" value="${certificate ? certificate.date : '2025'}">
+      <textarea id="certDetails" class="margin-bottom-10" placeholder="Details" rows="2">${certificate ? certificate.details : ''}</textarea>
+      <p><strong>📷 Upload Certificate Image - REQUIRED</strong></p>
+      <input type="file" id="certImage" accept="image/*"><br>
+      <div id="certImagePreview">${certificate && certificate.imageUrl ? `<img src="${certificate.imageUrl}" class="max-width-100px border-radius-8">` : ''}</div>
+      <button id="saveCertBtn" class="btn margin-top-10">${isEdit ? 'Update Certificate' : 'Save Certificate'}</button>
+    `);
+    let tempImageUrl = certificate ? certificate.imageUrl : null;
+    document.getElementById('certImage')?.addEventListener('change', (e) => { let file = e.target.files[0]; if(file) { let reader = new FileReader(); reader.onload = (ev) => { tempImageUrl = ev.target.result; document.getElementById('certImagePreview').innerHTML = `<img src="${tempImageUrl}" class="max-width-100px border-radius-8"><p class="color-success">✓ Image loaded</p>`; }; reader.readAsDataURL(file); } });
+    document.getElementById('saveCertBtn')?.addEventListener('click', () => {
+      let title = document.getElementById('certTitle').value.trim();
+      let issuer = document.getElementById('certIssuer').value.trim();
+      let date = document.getElementById('certDate').value.trim();
+      let details = document.getElementById('certDetails').value.trim();
+      if(!title) return showToast("Title required!", true);
+      if(!issuer) return showToast("Issuer required!", true);
+      if(!tempImageUrl) return showToast("❌ IMAGE IS MANDATORY for certificate!", true);
+      if(isEdit) updateCertificate(certificate.id, title, issuer, date, tempImageUrl, details);
+      else addCertificate(title, issuer, date, tempImageUrl, details);
+      closeModalGlobal(); showToast(isEdit ? "Certificate updated!" : "Certificate added!");
+    });
+  }
+
+  let savedName = localStorage.getItem('ownerName'); if(savedName) document.getElementById('ownerName').innerText = savedName;
+  let savedBio = localStorage.getItem('ownerBio'); if(savedBio) document.getElementById('ownerBio').innerText = savedBio;
+  document.getElementById('adminBtn').addEventListener('click', () => { let pass = prompt("Enter Admin Password:"); if(pass === ADMIN_PASSWORD) renderAdminPanel(); else showToast("Wrong password!", true); });
+
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => { document.body.classList.toggle('dark'); localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light'); const icon = themeToggle.querySelector('i'); if(document.body.classList.contains('dark')) icon.classList.replace('fa-moon', 'fa-sun'); else icon.classList.replace('fa-sun', 'fa-moon'); });
+  if(localStorage.getItem('theme') === 'dark') { document.body.classList.add('dark'); themeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun'); }
+
+  // Chatbot
+  const chatbotBtn = document.getElementById('chatbotToggle'), chatWindow = document.getElementById('chatWindow'), closeChat = document.getElementById('closeChat');
+  chatbotBtn.onclick = () => chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+  closeChat.onclick = () => chatWindow.style.display = 'none';
+  function addBotMessage(txt) { let div = document.createElement('div'); div.className = 'message bot-msg'; div.innerText = txt; document.getElementById('chatMessages').appendChild(div); document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight; }
+  function processQuery(q) { q = q.toLowerCase(); if(q.includes('skill')) return "💻 Skills: Java (88%), MERN (80%), Python (75%), SQL (78%), HTML/CSS (85%), Blockchain (70%)!"; if(q.includes('project')) return "📁 Check my projects in the Projects section - Forest Management, Event Website, LearnSphere, TalesTrail!"; if(q.includes('contact')) return "📧 Email: aedlavasavireddy@gmail.com | 📞 +91 9381547808"; if(q.includes('bio')) return "🌟 Vasavi is a dedicated B.Tech CSE student who believes in hard work and consistency!"; return "Ask me about skills, projects, or contact info!"; }
+  document.getElementById('sendChatMsg').onclick = () => { let input = document.getElementById('chatInput'); let msg = input.value.trim(); if(!msg) return; let userDiv = document.createElement('div'); userDiv.className = 'message user-msg'; userDiv.innerText = msg; document.getElementById('chatMessages').appendChild(userDiv); setTimeout(() => addBotMessage(processQuery(msg)), 200); input.value = ''; };
+  document.getElementById('chatInput').addEventListener('keypress', (e) => { if(e.key === 'Enter') document.getElementById('sendChatMsg').click(); });
+
+  const fullBio = `<h2>🌟 About Me - Aedla Vasavi</h2><div class="padding-1-5rem" style="background: var(--surface-secondary); border-radius: 1rem; margin: 1rem 0;"><p class="margin-bottom-1rem">Hello everyone! My name is <strong>Aedla Vasavi</strong>. I am currently pursuing my Bachelor's degree in Computer Science and Engineering.</p><p class="margin-bottom-1rem">I am a dedicated and enthusiastic person who always tries to learn new things and continuously improve myself. I believe in <strong>hard work, consistency</strong>, and maintaining a <strong>positive attitude</strong> in every situation.</p><p class="margin-bottom-1rem">I enjoy taking on new challenges that help me grow both personally and professionally. My goal is to build a successful career and keep learning and developing myself along the way.</p><p class="font-italic" style="color: var(--primary);">"Strive for progress, not perfection."</p></div><button class="btn" onclick="closeModalGlobal()">Close</button>`;
+  document.getElementById('bioModalBtn').addEventListener('click', () => { openModal(fullBio); });
+  document.getElementById('hireMeBtn').addEventListener('click', (e) => { e.preventDefault(); document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' }); });
+
+  document.querySelectorAll('.nav-link').forEach(link => { link.addEventListener('click', (e) => { e.preventDefault(); let id = link.getAttribute('href').substring(1); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active')); link.classList.add('active'); }); });
+
+  renderSkills(); setupFilters(); renderProjects(); renderCertificates();
+  document.querySelector('.close-modal').onclick = () => document.getElementById('globalModal').style.display = 'none';
+  window.onclick = (e) => { if(e.target === document.getElementById('globalModal')) document.getElementById('globalModal').style.display = 'none'; };
+</script>
+</body>
+</html>
